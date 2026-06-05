@@ -1,0 +1,9 @@
+# Normalize line endings to LF in the repository (Windows-friendly)
+* text=auto eol=lf
+
+# Binary files — never touch line endings
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.gif binary

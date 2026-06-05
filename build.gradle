@@ -1,0 +1,70 @@
+plugins {
+    id 'fabric-loom' version '1.9.2'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    // Cobblemon maven — hosted on ImpactDev
+    maven {
+        name = "ImpactDev"
+        url = "https://maven.impactdev.net/repository/development/"
+    }
+}
+
+loom {
+    // Access widener if needed
+    // accessWidenerPath = file("src/main/resources/afk_battle_grinder.accesswidener")
+}
+
+dependencies {
+    // Minecraft + mappings
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+
+    // Fabric loader + API
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Cobblemon - needed for battle GUI classes
+    modCompileOnly("com.cobblemon:fabric:1.7.3+1.21.1") {
+        transitive = false
+    }
+
+    // Local mod jars - compile only (they'll be present at runtime)
+    modCompileOnly files("libs/cobblemon-secret-base-trainer-fabric-1.14.29.jar")
+    modCompileOnly files("libs/cobblemon_smartphone-fabric-1.0.7.jar")
+
+    // Gson for config (included in MC)
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archivesBaseName}" }
+    }
+}

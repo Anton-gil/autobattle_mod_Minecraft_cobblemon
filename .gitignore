@@ -1,0 +1,32 @@
+# ── Gradle ────────────────────────────────────────────────────────────────────
+.gradle/
+gradle-temp/
+build/
+out/
+
+# Exclude the Gradle binary zip (it's huge and not needed in VCS)
+gradle-*.zip
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
+*.jar
+build_output.txt
+
+# ── Local dependency JARs ─────────────────────────────────────────────────────
+# These are compile-only references; see README for how to obtain them.
+libs/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Fabric Loom caches ───────────────────────────────────────────────────────
+.lck
+remappedSources/

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.afkbattlegrinder.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "BattleGeneralActionSelectionMixin",
+    "BattleMoveSelectionMixin",
+    "BattleSwitchPokemonSelectionMixin",
+    "BattleTargetSelectionMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
