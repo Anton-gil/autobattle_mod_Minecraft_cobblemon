@@ -38,10 +38,24 @@
 
 ---
 
+## Download
+
+### Option 1 — GitHub Releases (recommended)
+
+1. Go to the [**Releases page**](https://github.com/Anton-gil/autobattle_mod_Minecraft_cobblemon/releases)
+2. Under the latest release, expand **Assets**
+3. Download `autobattle-cobblemon-<version>.jar`
+
+### Option 2 — Build it yourself
+
+See the [Building from Source](#building-from-source) section below.
+
+---
+
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 1.21.1
-2. Download the latest `autobattle-cobblemon-*.jar` from the [Releases](https://github.com/Anton-gil/autobattle_mod_Minecraft_cobblemon/releases) page
+2. Download the JAR (see [Download](#download) above)
 3. Drop the JAR into your `.minecraft/mods/` folder alongside the required mods above
 4. Launch the game — done
 
@@ -171,4 +185,4 @@ Please keep code style consistent with the existing codebase (Java 21, Fabric co
 
 ## License
 
-[MIT](LICENSE) © 2025 Anton-gil
+[MIT](LICENSE) © 2026 Anton-gil
